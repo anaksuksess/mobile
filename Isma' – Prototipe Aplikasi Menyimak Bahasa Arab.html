@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isma' – Prototipe Aplikasi Menyimak Bahasa Arab</title>
+<meta name="claude:search" content="Prototipe interaktif aplikasi mobile Isma' untuk belajar menyimak (istima') bahasa Arab tema Fil Madrasah. Pengguna membuka 9 layar: onboarding, beranda, menu materi, kartu kosakata dengan suara, kuis menyimak, umpan balik, profil, pengaturan aksesibilitas, dan mode AR kelas. Mirip aplikasi belajar bahasa bergaya kartu dan kuis.">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--ink:#16241d;--mut:#4d5f55;--pri:#1f5c42;--onpri:#fff;--acc:#c8a04a;--ok:#1d7a46;--bad:#b3392b;--bd:#cfdcd3;--fs:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a15;--card:#18271f;--ink:#eef5f0;--mut:#b4c6ba;--pri:#5fb68a;--onpri:#0b1f15;--bd:#2c4237}}
+:root[data-theme=dark]{--bg:#0f1a15;--card:#18271f;--ink:#eef5f0;--mut:#b4c6ba;--pri:#5fb68a;--onpri:#0b1f15;--bd:#2c4237}
+:root.hc{--bg:#fff;--card:#fff;--ink:#000;--mut:#000;--pri:#003d1f;--onpri:#fff;--bd:#000}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;padding:10px;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:420px;margin-bottom:10px}
+.nav button{font-size:12px;padding:6px 9px;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer}
+.nav button.on{background:var(--pri);color:var(--onpri)}
+.phone{width:100%;max-width:380px;height:680px;background:var(--card);border:2px solid var(--bd);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.scr{display:none;flex:1;overflow-y:auto;padding:16px}.scr.on{display:block}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:12px 0 6px}p{margin:4px 0}
+.ar{font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic","DejaVu Sans",serif;direction:rtl;font-size:calc(28px*var(--fs));line-height:1.7}
+.btn{display:block;width:100%;min-height:48px;margin:8px 0;padding:10px;border:2px solid var(--pri);border-radius:12px;background:var(--pri);color:var(--onpri);font-size:16px;font-weight:700;cursor:pointer}
+.btn.o{background:var(--card);color:var(--pri)}
+.card{border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0;background:var(--card)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid .card{text-align:center;cursor:pointer;margin:0}
+input[type=text]{width:100%;min-height:48px;padding:8px;font-size:16px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink)}
+.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.tab{display:flex;border-top:1px solid var(--bd)}
+.tab button{flex:1;min-height:52px;border:0;background:var(--card);color:var(--ink);font-size:12px;cursor:pointer}
+.opt{display:block;width:100%;text-align:center;min-height:56px;margin:8px 0;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt.ok{border-color:var(--ok);background:rgba(29,122,70,.18)}.opt.bad{border-color:var(--bad);background:rgba(179,57,43,.18)}
+.mut{color:var(--mut);font-size:14px}
+.cam{position:relative;height:300px;border-radius:14px;background:linear-gradient(160deg,#6b7f73,#2f3f36);overflow:hidden}
+.tag{position:absolute;background:#fff;color:#000;border:2px solid var(--acc);border-radius:10px;padding:2px 10px;cursor:pointer}
+.sw{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div class="phone">
+<div class="scr on" id="s0"><div style="text-align:center;font-size:56px">🎧</div><h1 style="text-align:center">Isma' <span class="ar" style="font-size:26px">اِسْمَعْ</span></h1><p class="mut" style="text-align:center">Belajar menyimak bahasa Arab, selangkah demi selangkah.</p>
+<h2>Nama panggilan</h2><input type="text" id="nick" placeholder="Cukup nama panggilan, bukan nama lengkap" aria-label="Nama panggilan"><label class="mut" style="display:flex;gap:8px;margin:12px 0"><input class="sw" type="checkbox" id="agree"> Saya paham: tidak ada nomor HP, lokasi, atau foto yang dikumpulkan. Kemajuan belajar tersimpan di perangkat ini.</label><button class="btn" onclick="start()">Mulai belajar</button></div>
+<div class="scr" id="s1"><p class="mut">Ahlan wa sahlan,</p><h1 id="hi">Teman</h1>
+<div class="card"><p class="mut">Lanjutkan belajar</p><b>Fil Madrasah (في المدرسة)</b><div class="bar" style="margin:8px 0"><i style="width:40%"></i></div><button class="btn" onclick="go(3)">Lanjut materi</button></div>
+<div class="grid"><div class="card" onclick="go(2)">📚<br>Materi</div><div class="card" onclick="startQ()">🎯<br>Latihan menyimak</div><div class="card" onclick="go(8)">📷<br>AR Kelas</div><div class="card" onclick="go(6)">⭐<br>Profil</div></div></div>
+<div class="scr" id="s2"><h1>Menu Materi</h1><p class="mut">Pilih topik sesuai levelmu.</p>
+<div class="card" onclick="go(3)" style="cursor:pointer"><div class="row"><div><b>Fil Madrasah</b><p class="mut">Level 1 · 6 kata · 3 soal</p></div><span class="ar" style="font-size:24px">فِي الْمَدْرَسَةِ</span></div></div>
+<div class="card" style="opacity:.6"><b>🔒 Al-Usrah (Keluarga)</b><p class="mut">Level 1 · terbuka setelah topik pertama</p></div>
+<div class="card" style="opacity:.6"><b>🔒 Al-Baitu (Rumah)</b><p class="mut">Level 2</p></div></div>
+<div class="scr" id="s3"><h1>Fil Madrasah</h1><p class="mut">Ketuk kartu untuk mendengar kata.</p><div id="words"></div><button class="btn" onclick="startQ()">Coba latihan menyimak</button></div>
+<div class="scr" id="s4"><div class="row"><b id="qn">Soal 1/3</b><span class="mut" id="sc">Skor 0</span></div><div class="bar" style="margin:8px 0"><i id="qb" style="width:0"></i></div>
+<div class="card" style="text-align:center"><p>Dengarkan, lalu jawab.</p><button class="btn" onclick="play()">🔊 Putar audio</button><button class="btn o" onclick="play(.55)">🐢 Putar pelan</button><div id="tr" class="ar" hidden></div></div>
+<p id="qt" class="ar" style="text-align:center"></p><p id="qi" class="mut" style="text-align:center"></p><div id="opts"></div></div>
+<div class="scr" id="s5"><h1>Umpan Balik</h1><div class="card" style="text-align:center"><div style="font-size:40px" id="stars"></div><h2 id="fs"></h2></div><div id="rev"></div><button class="btn" onclick="startQ()">Ulangi latihan</button><button class="btn o" onclick="go(2)">Kembali ke menu materi</button></div>
+<div class="scr" id="s6"><h1 id="pn">Teman</h1><div class="card"><div class="row"><span>Fil Madrasah</span><b id="pp">40%</b></div><div class="bar"><i id="pb" style="width:40%"></i></div></div><div class="card"><div class="row"><span>Latihan selesai</span><b id="pl">0</b></div><div class="row"><span>Skor terbaik</span><b id="pt">0/3</b></div></div><h2>Lencana</h2><div class="card">🥉 Pendengar Pemula · 🔒 Telinga Emas</div><button class="btn o" onclick="go(7)">⚙️ Pengaturan aksesibilitas</button></div>
+<div class="scr" id="s7"><h1>Aksesibilitas</h1>
+<div class="card"><label for="fz"><b>Ukuran huruf Arab</b></label><input id="fz" type="range" min="1" max="1.6" step=".1" value="1" style="width:100%" oninput="document.documentElement.style.setProperty('--fs',this.value)"><p class="ar">كِتَابٌ</p></div>
+<div class="card row"><b>Kontras tinggi</b><input class="sw" type="checkbox" aria-label="Kontras tinggi" onchange="document.documentElement.classList.toggle('hc',this.checked)"></div>
+<div class="card row"><b>Tampilkan teks audio (transkrip)</b><input class="sw" type="checkbox" aria-label="Transkrip" onchange="TR=this.checked"></div>
+<div class="card row"><b>Audio selalu pelan</b><input class="sw" type="checkbox" aria-label="Audio pelan" onchange="SLOW=this.checked"></div>
+<div class="card row"><b>Mode gelap</b><input class="sw" type="checkbox" aria-label="Mode gelap" onchange="document.documentElement.dataset.theme=this.checked?'dark':'light'"></div>
+<p class="mut">Semua gambar memiliki teks alternatif. Tombol minimal 48 px agar mudah disentuh.</p></div>
+<div class="scr" id="s8"><h1>AR Kelas</h1><p class="mut">Arahkan kamera ke benda di kelas. Label Arab muncul di atas benda.</p>
+<div class="cam" role="img" aria-label="Pratinjau kamera dengan buku dan pena beserta label bahasa Arab"><div style="position:absolute;left:60px;top:150px;width:110px;height:70px;background:#c9533d;border-radius:6px"></div><div style="position:absolute;left:210px;top:190px;width:90px;height:10px;background:#e8c547;border-radius:5px"></div>
+<div class="tag ar" style="left:60px;top:90px;font-size:22px" onclick="say('الْكِتَابُ')">الْكِتَابُ</div><div class="tag ar" style="left:205px;top:130px;font-size:22px" onclick="say('الْقَلَمُ')">الْقَلَمُ</div></div>
+<p class="mut">Ketuk label untuk mendengar. Kamera hanya dipakai di layar ini dan gambar tidak disimpan.</p><button class="btn o" onclick="go(1)">Tutup kamera</button></div>
+<div class="tab" id="tab"><button onclick="go(1)">🏠<br>Beranda</button><button onclick="go(2)">📚<br>Materi</button><button onclick="startQ()">🎯<br>Latihan</button><button onclick="go(6)">⭐<br>Profil</button></div>
+</div>
+<script>
+var names=["Onboarding","Beranda","Menu materi","Materi","Aktivitas","Umpan balik","Profil","Aksesibilitas","AR Kelas"];
+var W=[["الْمَدْرَسَةُ","al-madrasatu","sekolah"],["الْفَصْلُ","al-fashlu","kelas"],["الْكِتَابُ","al-kitābu","buku"],["الْقَلَمُ","al-qalamu","pena"],["الْمَكْتَبُ","al-maktabu","meja"],["الطَّالِبُ","aṭ-ṭālibu","siswa"]];
+var Q=[{a:"الْكِتَابُ عَلَى الْمَكْتَبِ",q:"أَيْنَ الْكِتَابُ؟",i:"Di mana bukunya?",o:["عَلَى الْمَكْتَبِ","فِي الْحَقِيبَةِ","تَحْتَ الْكُرْسِيِّ"],c:0,e:"Audio berbunyi: buku di atas meja (عَلَى الْمَكْتَبِ)."},
+{a:"هَذَا قَلَمٌ",q:"مَا هَذَا؟",i:"Apa ini?",o:["كِتَابٌ","قَلَمٌ","سَبُّورَةٌ"],c:1,e:"Audio berbunyi: ini sebuah pena (قَلَمٌ)."},
+{a:"الطَّالِبُ فِي الْفَصْلِ",q:"أَيْنَ الطَّالِبُ؟",i:"Di mana siswanya?",o:["فِي الْمَكْتَبَةِ","فِي الْفَصْلِ","فِي الْبَيْتِ"],c:1,e:"Audio berbunyi: siswa di dalam kelas (فِي الْفَصْلِ)."}];
+var TR=false,SLOW=false,qi=0,score=0,res=[],done=0,best=0;
+function $(i){return document.getElementById(i)}
+function say(t,r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=SLOW?.55:(r||.85);speechSynthesis.speak(u)}catch(e){}}
+function go(n){document.querySelectorAll(".scr").forEach(function(s,i){s.classList.toggle("on",i==n)});document.querySelectorAll("#nav button").forEach(function(b,i){b.classList.toggle("on",i==n)});$("tab").style.display=n==0?"none":"flex"}
+function start(){if(!$("agree").checked){alert&&0;$("agree").focus();return}var n=$("nick").value.trim()||"Teman";$("hi").textContent=n;$("pn").textContent=n;go(1)}
+function startQ(){qi=0;score=0;res=[];go(4);showQ()}
+function showQ(){var q=Q[qi];$("qn").textContent="Soal "+(qi+1)+"/3";$("sc").textContent="Skor "+score;$("qb").style.width=(qi/3*100)+"%";$("qt").textContent=q.q;$("qi").textContent=q.i;$("tr").hidden=!TR;$("tr").textContent=q.a;
+$("opts").innerHTML=q.o.map(function(t,k){return '<button class="opt ar" onclick="pick('+k+',this)">'+t+'</button>'}).join("");play()}
+function play(r){say(Q[qi].a,r)}
+function pick(k,b){var q=Q[qi],ok=k==q.c;b.classList.add(ok?"ok":"bad");if(ok)score++;res.push([ok,q]);document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+setTimeout(function(){qi++;if(qi<3)showQ();else fin()},900)}
+function fin(){done++;best=Math.max(best,score);$("stars").textContent="⭐".repeat(score)+"☆".repeat(3-score);$("fs").textContent="Skor "+score+" dari 3 · "+(score==3?"Mumtaz! Sempurna.":score>0?"Bagus, terus berlatih.":"Ayo dengarkan lagi pelan-pelan.");
+$("rev").innerHTML=res.map(function(r,i){return '<div class="card"><b>'+(r[0]?"✅":"❌")+" Soal "+(i+1)+'</b><p class="ar" style="font-size:22px">'+r[1].a+'</p><p class="mut">'+r[1].e+'</p></div>'}).join("");
+$("pl").textContent=done;$("pt").textContent=best+"/3";var p=40+Math.round(best/3*60);$("pp").textContent=p+"%";$("pb").style.width=p+"%";go(5)}
+$("words").innerHTML=W.map(function(w){return '<button class="opt" onclick="say(\''+w[0]+'\')" aria-label="Dengar '+w[1]+'"><span class="ar">'+w[0]+'</span><br><span class="mut">'+w[1]+' = '+w[2]+' 🔊</span></button>'}).join("");
+$("nav").innerHTML=names.map(function(n,i){return '<button onclick="go('+i+')">'+(i+1)+" "+n+'</button>'}).join("");go(0);
+</script>
+</body>
+</html>
